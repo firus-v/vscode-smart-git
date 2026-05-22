@@ -143,7 +143,7 @@ class BudgetEnforcer {
   }
   
   private reportTargetExceeded(budget: PerformanceBudget, actual: number): void {
-    console.warn(`[Performance] Target exceeded: ${budget.operation} average ${actual}ms (target: ${budget.targetMs}ms)`);
+    console.warn('[Performance] Target exceeded: ' + budget.operation + ' average ' + actual + 'ms (target: ' + budget.targetMs + 'ms)');
     emitter.emit('performance:targetExceeded', { budget, actual });
   }
 }
@@ -1112,7 +1112,7 @@ class PerformanceDashboard {
         
         <h2>Optimization Suggestions</h2>
         <ul>
-          ${(await this.suggestOptimizations()).map(s => `<li>${s}</li>`).join('')}
+          ${(await this.suggestOptimizations()).map(s => '<li>' + s + '</li>').join('')}
         </ul>
       </body>
       </html>
@@ -1315,7 +1315,7 @@ class AllocationProfiler {
       
       const [topStack, count] = Array.from(stackCounts.entries())[0];
       if (topStack) {
-        suggestions.push(`Most frequent large allocation: ${topStack} (${count} times)`);
+        suggestions.push('Most frequent large allocation: ' + topStack + ' (' + count + ' times)');
       }
     }
     

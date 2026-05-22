@@ -226,18 +226,18 @@ class GraphWebviewManager {
       vscode.Uri.joinPath(this.context.extensionUri, 'dist', 'webview', 'graph.css')
     );
     
-    return `<!DOCTYPE html>
-      <html>
-      <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <link href="${styleUri}" rel="stylesheet">
-      </head>
-      <body>
-        <canvas id="graph-canvas"></canvas>
-        <script src="${scriptUri}"></script>
-      </body>
-      </html>`;
+    return '<!DOCTYPE html>\n' +
+      '<html>\n' +
+      '<head>\n' +
+      '<meta charset="UTF-8">\n' +
+      '<meta name="viewport" content="width=device-width, initial-scale=1.0">\n' +
+      '<link href="' + styleUri + '" rel="stylesheet">\n' +
+      '</head>\n' +
+      '<body>\n' +
+      '<canvas id="graph-canvas"></canvas>\n' +
+      '<script src="' + scriptUri + '"></script>\n' +
+      '</body>\n' +
+      '</html>';
   }
   
   private handleMessage(message: WebviewMessage): void {
@@ -558,7 +558,7 @@ class StatusBarManager {
     if (state.aheadCount > 0 || state.behindCount > 0) {
       const ahead = state.aheadCount > 0 ? `↑${state.aheadCount}` : '';
       const behind = state.behindCount > 0 ? `↓${state.behindCount}` : '';
-      items.push(`${ahead}${behind}`);
+      items.push(ahead + behind);
     }
     
     // Uncommitted changes
@@ -743,7 +743,7 @@ class CredentialManager {
   private async getFromGitCredentialHelper(remoteUrl: string): Promise<Credentials | null> {
     const result = await this.gitOperations.executeRaw([
       'credential', 'fill'
-    ], { input: `url=${remoteUrl}\n` });
+    ], { input: 'url=' + remoteUrl + '\n' });
     
     if (result.exitCode === 0) {
       const lines = result.stdout.split('\n');
@@ -760,14 +760,14 @@ class CredentialManager {
   
   private async promptForCredentials(remoteUrl: string): Promise<Credentials | null> {
     const username = await vscode.window.showInputBox({
-      prompt: `Username for ${remoteUrl}`,
+      prompt: 'Username for ' + remoteUrl,
       placeHolder: 'username'
     });
     
     if (!username) return null;
     
     const password = await vscode.window.showInputBox({
-      prompt: `Password for ${username}@${remoteUrl}`,
+      prompt: 'Password for ' + username + '@' + remoteUrl,
       password: true
     });
     

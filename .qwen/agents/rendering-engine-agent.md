@@ -469,7 +469,7 @@ class TextMeasurementCache {
   private cache = new Map<string, TextMetrics>();
   
   measure(ctx: CanvasRenderingContext2D, text: string, font: string): TextMetrics {
-    const key = `${font}:${text}`;
+    const key = font + ':' + text;
     if (!this.cache.has(key)) {
       ctx.font = font;
       this.cache.set(key, ctx.measureText(text));

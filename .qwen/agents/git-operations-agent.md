@@ -669,7 +669,7 @@ test('parallel pushes are queued', async () => {
   const pushes = [];
   
   for (let i = 0; i < 5; i++) {
-    pushes.push(gitOps.push(repoPath, { branch: `branch-${i}` }));
+    pushes.push(gitOps.push(repoPath, { branch: 'branch-' + i }));
   }
   
   const start = performance.now();

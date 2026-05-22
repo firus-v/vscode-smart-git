@@ -133,7 +133,7 @@ class UnitTestHelper {
         parents: prevHash ? [prevHash] : [],
         timestamp: i * 3600,
         author: 'Test Author <test@example.com>',
-        subject: `Commit ${i}`,
+        subject: 'Commit ' + i,
         body: ''
       });
       prevHash = hash;
@@ -205,7 +205,7 @@ test('lane assignment is deterministic', async () => {
     transform: (h) => engine.assignLanes(h),
     serializer: (lanes) => {
       // Serialize to readable format
-      return lanes.map((lane, i) => `${i}: ${lane}`).join('\n');
+      return lanes.map((lane, i) => i + ': ' + lane).join('\n');
     }
   });
 });
@@ -427,7 +427,7 @@ class FixtureManager {
   }
   
   async loadSnapshot(name: string): Promise<any> {
-    const snapshotPath = path.join(__dirname, 'fixtures', 'snapshots', `${name}.snap`);
+    const snapshotPath = path.join(__dirname, 'fixtures', 'snapshots', name + '.snap');
     const content = await fs.readFile(snapshotPath, 'utf-8');
     return JSON.parse(content);
   }
@@ -443,26 +443,26 @@ class FixtureManager {
             parents: i > 0 ? [`commit${(i-1).toString().padStart(7, '0')}`] : [],
             timestamp: i * 3600,
             author: 'Synthetic <synth@test.com>',
-            subject: `Commit ${i}`,
+            subject: 'Commit ' + i,
             body: ''
           });
         }
         break;
-        
+
       case 'merge-heavy':
         // Generate with 20% merges
         for (let i = 0; i < config.count; i++) {
           const isMerge = Math.random() < 0.2 && i > 1;
-          const parents = isMerge 
-            ? [`commit${(i-1).toString().padStart(7, '0')}`, `commit${Math.floor(Math.random() * i).toString().padStart(7, '0')}`]
-            : i > 0 ? [`commit${(i-1).toString().padStart(7, '0')}`] : [];
-          
+          const parents = isMerge
+            ? ['commit' + (i-1).toString().padStart(7, '0'), 'commit' + Math.floor(Math.random() * i).toString().padStart(7, '0')]
+            : i > 0 ? ['commit' + (i-1).toString().padStart(7, '0')] : [];
+
           commits.push({
-            hash: `commit${i.toString().padStart(7, '0')}`,
+            hash: 'commit' + i.toString().padStart(7, '0'),
             parents,
             timestamp: i * 3600,
             author: 'Synthetic <synth@test.com>',
-            subject: `Commit ${i}${isMerge ? ' (merge)' : ''}`,
+            subject: 'Commit ' + i + (isMerge ? ' (merge)' : ''),
             body: ''
           });
         }
@@ -628,7 +628,7 @@ class PerformanceRegressionTest {
     const baseline = this.baseline.get(name);
     
     if (!baseline) {
-      console.warn(`No baseline for ${name}, recording current value`);
+      console.warn('No baseline for ' + name + ', recording current value');
       return;
     }
     
@@ -636,14 +636,14 @@ class PerformanceRegressionTest {
     
     if (regression > this.threshold) {
       throw new Error(
-        `Performance regression detected in ${name}: ` +
+        'Performance regression detected in ' + name + ': ' +
         `${measurement.toFixed(2)}ms vs baseline ${baseline.toFixed(2)}ms ` +
         `(+${(regression * 100).toFixed(1)}%)`
       );
     }
     
     if (regression < -this.threshold) {
-      console.log(`Performance improvement in ${name}: ${(regression * 100).toFixed(1)}%`);
+      console.log('Performance improvement in ' + name + ': ' + (regression * 100).toFixed(1) + '%');
     }
   }
   
@@ -900,7 +900,7 @@ class MockGenerator {
         if (prop === 'then') return undefined; // Not a promise
         
         return jest.fn().mockImplementation(() => {
-          throw new Error(`Unexpected call to ${String(prop)} on mock ${interfaceName}`);
+          throw new Error('Unexpected call to ' + String(prop) + ' on mock ' + interfaceName);
         });
       }
     });
@@ -939,19 +939,19 @@ class TestRepositoryBuilder {
   
   branch(name: string, commitHash?: string): this {
     const target = commitHash || this.commits[this.commits.length - 1].hash;
-    this.refs.set(`refs/heads/${name}`, target);
+    this.refs.set('refs/heads/' + name, target);
     return this;
   }
   
   tag(name: string, commitHash?: string): this {
     const target = commitHash || this.commits[this.commits.length - 1].hash;
-    this.refs.set(`refs/tags/${name}`, target);
+    this.refs.set('refs/tags/' + name, target);
     return this;
   }
   
-  merge(branch: string, message: string = `Merge branch '${branch}'`): this {
-    const branchHead = this.refs.get(`refs/heads/${branch}`);
-    if (!branchHead) throw new Error(`Branch ${branch} not found`);
+  merge(branch: string, message: string = "Merge branch '" + branch + "'"): this {
+    const branchHead = this.refs.get('refs/heads/' + branch);
+    if (!branchHead) throw new Error('Branch ' + branch + ' not found');
     
     const currentHead = this.commits[this.commits.length - 1].hash;
     this.commit(message, [currentHead, branchHead]);

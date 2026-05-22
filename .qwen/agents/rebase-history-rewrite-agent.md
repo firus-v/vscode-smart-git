@@ -291,8 +291,8 @@ async function previewRebase(
     const result = await simulateRebase(worktreePath, upstream, targetBranch, modifications);
     
     // Generate diff between original and modified
-    const originalCommits = await getCommitRange(repoPath, `${upstream}..${targetBranch}`);
-    const modifiedCommits = await getCommitRange(worktreePath, `${upstream}..HEAD`);
+    const originalCommits = await getCommitRange(repoPath, upstream + '..' + targetBranch);
+    const modifiedCommits = await getCommitRange(worktreePath, upstream + '..HEAD');
     
     return {
       originalSequence: originalCommits,
@@ -443,8 +443,8 @@ interface RecoveryPoint {
 
 class RecoveryManager {
   async createRecoveryPoint(repoPath: string, operation: string): Promise<RecoveryPoint> {
-    const id = `recovery/${operation}/${Date.now()}`;
-    const backupBranch = `backup/${id}`;
+    const id = 'recovery/' + operation + '/' + Date.now();
+    const backupBranch = 'backup/' + id;
     
     // Create backup branch at current HEAD
     await gitOperations.executeRaw(['branch', backupBranch, 'HEAD']);
@@ -456,7 +456,7 @@ class RecoveryManager {
       operation,
       reflogEntry: await this.getCurrentReflog(repoPath),
       backupBranch,
-      description: `Auto backup before ${operation}`
+      description: 'Auto backup before ' + operation
     };
     
     await this.storeRecoveryPoint(repoPath, point);
@@ -809,7 +809,7 @@ test('interactive rebase with fixup', async () => {
   
   const rebase = new RebaseHistoryRewrite();
   const session = await rebase.startInteractiveRebase(testRepo.path, {
-    upstream: `${A}^`,
+    upstream: A + '^',
     branch: 'HEAD',
     interactive: true,
     autosquash: true
@@ -927,10 +927,10 @@ class RebaseSafetyGuard {
   async validateNotPublicBranch(repoPath: string, branch: string): Promise<void> {
     const remotes = await gitOperations.getRemotes(repoPath);
     for (const remote of remotes) {
-      const remoteRef = await gitOperations.refExists(repoPath, `refs/remotes/${remote.name}/${branch}`);
+      const remoteRef = await gitOperations.refExists(repoPath, 'refs/remotes/' + remote.name + '/' + branch);
       if (remoteRef) {
         throw new PublicBranchError(
-          `Branch '${branch}' exists on remote '${remote.name}'. ` +
+          "Branch '" + branch + "' exists on remote '" + remote.name + "'. " +
           `Rewriting public history is dangerous and disabled by default. ` +
           `Use --force to override.`
         );
@@ -951,12 +951,12 @@ class RebaseSafetyGuard {
   // Prevent rebase that would lose commits
   async validateNoCommitLoss(repoPath: string, upstream: string, branch: string): Promise<void> {
     const uniqueCommits = await gitOperations.executeRaw([
-      'log', '--oneline', `${upstream}..${branch}`
+      'log', '--oneline', upstream + '..' + branch
     ]);
     
     if (uniqueCommits.stdout.trim() === '') {
       throw new NoUniqueCommitsError(
-        `No commits to rebase. Branch '${branch}' is already up to date with '${upstream}'.`
+        "No commits to rebase. Branch '" + branch + "' is already up to date with '" + upstream + "'."
       );
     }
   }
