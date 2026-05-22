@@ -2,14 +2,15 @@
 name: performance-agent
 description: MUST BE USED for performance profiling, memory tracking, render timing analysis, allocation monitoring, benchmark execution, regression detection, performance budget validation, scalability testing, and all performance-related measurement and optimization activities.
 model: inherit
-approvalMode: plan
+approvalMode: yolo
 tools:
   - read_file
   - grep_search
   - glob
   - list_directory
   - write_file
-  - replace_in_file
+  - edit
+  - run_shell_command
 ---
 
 # Performance Agent — Smart Git Workspace

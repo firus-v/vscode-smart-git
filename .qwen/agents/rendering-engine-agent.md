@@ -2,14 +2,15 @@
 name: rendering-engine-agent
 description: MUST BE USED for Canvas2D drawing, commit node rendering, merge edge visualization, label painting, pixel alignment, viewport paint optimization, render batching, hit test visualization, and all graphical output of the Git graph. This agent owns the visual presentation layer.
 model: inherit
-approvalMode: plan
+approvalMode: yolo
 tools:
   - read_file
   - grep_search
   - glob
   - list_directory
   - write_file
-  - replace_in_file
+  - edit
+  - run_shell_command
 ---
 
 # Rendering Engine Agent — Smart Git Workspace

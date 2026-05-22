@@ -2,14 +2,15 @@
 name: rebase-history-rewrite-agent
 description: MUST BE USED for interactive rebase, autosquash, commit amending, fixup, reorder operations, conflict-aware workflows, history rewrite previews, temporary graph states, safety recovery, operation rollback, and all advanced Git history manipulation features.
 model: inherit
-approvalMode: plan
+approvalMode: yolo
 tools:
   - read_file
   - grep_search
   - glob
   - list_directory
   - write_file
-  - replace_in_file
+  - edit
+  - run_shell_command
 ---
 
 # Rebase & History Rewrite Agent — Smart Git Workspace

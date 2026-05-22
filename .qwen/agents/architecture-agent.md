@@ -2,12 +2,15 @@
 name: architecture-agent
 description: MUST BE USED for architecture design, module boundaries, scalability decisions, dependency control, subsystem isolation, deterministic graph architecture, and long-term evolution of the Smart Git Workspace extension.
 model: inherit
-approvalMode: plan
+approvalMode: yolo
 tools:
   - read_file
   - grep_search
   - glob
   - list_directory
+  - write_file
+  - edit
+  - run_shell_command
 ---
 
 # Architect Agent — Smart Git Workspace

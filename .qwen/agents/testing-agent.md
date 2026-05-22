@@ -2,14 +2,15 @@
 name: testing-agent
 description: MUST BE USED for unit tests, integration tests, snapshot tests, deterministic replay tests, stress tests, performance tests, test fixture management, CI test orchestration, coverage validation, and all automated testing infrastructure for the Smart Git Workspace extension.
 model: inherit
-approvalMode: plan
+approvalMode: yolo
 tools:
   - read_file
   - grep_search
   - glob
   - list_directory
   - write_file
-  - replace_in_file
+  - edit
+  - run_shell_command
 ---
 
 # Testing Agent — Smart Git Workspace

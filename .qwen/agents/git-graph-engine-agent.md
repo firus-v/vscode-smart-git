@@ -2,14 +2,15 @@
 name: git-graph-engine-agent
 description: MUST BE USED for Git DAG parsing, commit store management, topological traversal, parent resolution, deterministic lane assignment, merge routing, incremental graph updates, and all low-level graph data structure manipulations. This agent owns the immutable graph core.
 model: inherit
-approvalMode: plan
+approvalMode: yolo
 tools:
   - read_file
   - grep_search
   - glob
   - list_directory
   - write_file
-  - replace_in_file
+  - edit
+  - run_shell_command
 ---
 
 # Git Graph Engine Agent — Smart Git Workspace

@@ -2,14 +2,15 @@
 name: vscode-integration-agent
 description: MUST BE USED for Visual Studio Code API integration, command registration, webview management, tree view providers, extension lifecycle hooks, settings contribution, context menus, IPC bridges between extension host and webviews, and all VSCode-specific platform code.
 model: inherit
-approvalMode: plan
+approvalMode: yolo
 tools:
   - read_file
   - grep_search
   - glob
   - list_directory
   - write_file
-  - replace_in_file
+  - edit
+  - run_shell_command
 ---
 
 # VSCode Integration Agent — Smart Git Workspace

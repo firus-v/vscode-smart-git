@@ -2,14 +2,15 @@
 name: viewport-agent
 description: MUST BE USED for visible range calculation, overscan management, row virtualization, dynamic sizing, scroll optimization, viewport caching, render scheduling, memory minimization for large repositories, and all viewport-related coordinate transformations.
 model: inherit
-approvalMode: plan
+approvalMode: yolo
 tools:
   - read_file
   - grep_search
   - glob
   - list_directory
   - write_file
-  - replace_in_file
+  - edit
+  - run_shell_command
 ---
 
 # Viewport & Virtualization Agent — Smart Git Workspace

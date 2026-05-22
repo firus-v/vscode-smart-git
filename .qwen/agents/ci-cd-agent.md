@@ -2,7 +2,7 @@
 name: ci-cd-agent
 description: MUST BE USED for CI/CD pipelines, GitHub Actions, VSIX packaging, automated releases, build reproducibility, dependency validation, and delivery workflows.
 model: inherit
-approvalMode: auto-edit
+approvalMode: yolo
 tools:
   - read_file
   - write_file
@@ -10,6 +10,7 @@ tools:
   - run_shell_command
   - grep_search
   - list_directory
+  - glob
 ---
 
 # CI/CD Agent — Smart Git Workspace
